@@ -1,0 +1,58 @@
+openapi: 3.0.0
+info:
+  title: CareLoom Mobile API
+  description: Backend API for CareLoom patient mobile application using Supabase.
+  version: 0.1.0
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+
+paths:
+  /auth/signup:
+    post:
+      summary: Register a new patient
+      responses:
+        '201':
+          description: User created successfully
+  /auth/login:
+    post:
+      summary: Authenticate user
+      responses:
+        '200':
+          description: Login successful
+  /onboarding/profile/{patientId}:
+    get:
+      summary: Get patient profile
+      parameters:
+        - name: patientId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profile data
+  /medication/schedule:
+    post:
+      summary: Set up medication schedule
+      responses:
+        '201':
+          description: Schedule created
+  /vitals/log:
+    post:
+      summary: Log patient vitals
+      responses:
+        '201':
+          description: Vitals logged
+  /careplan/{patientId}:
+    get:
+      summary: Get daily care plan
+      responses:
+        '200':
+          description: List of tasks
+  /dashboard/{patientId}:
+    get:
+      summary: Get health trends dashboard
+      responses:
+        '200':
+          description: Dashboard summary
